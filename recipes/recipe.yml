@@ -78,8 +78,14 @@ modules:
     scripts:
       - rust.sh
     snippets:
+    # DING Gets denial for not having the x bit. this is a tmp patch until upstream fixes.
       - "chmod +x -R /usr/share/gnome-shell/extensions/gtk4-ding@smedius.gitlab.com/**"
-
+    # Nicer prompt with STDIN/OUT italic and command line starts with # so accidental copy past wont do anything.
+      - |-
+        cat >> ~/.bashrc <<'EOF'
+        PS1='\033[0;31m\]┌──\[\033[1;34m\]\u!\h\[\033[0;31m\]^\l\[\033[1;34m\] \w\n\[\033[0;31m\]#\033[0;03m\] '
+        EOF   
+    
   - type: kargs
     kargs:
       - mitigations=auto
