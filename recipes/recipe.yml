@@ -61,7 +61,6 @@ modules:
   - type: dnf
     install:
       packages:
-        - sudo-rs
         - https://github.com/carbonwarp/12/releases/download/cw-software-latest/cw-software.rpm
         - https://github.com/carbonwarp/12/releases/download/carbonwarp-backgrounds-latest/carbonwarp-backgrounds.rpm
         - https://github.com/carbonwarp/12/releases/download/clearui-latest/clearui.rpm
@@ -76,7 +75,7 @@ modules:
 
   - type: script
     scripts:
-      - rust.sh
+      - branding.sh
     snippets:
     # DING Gets denial for not having the x bit. this is a tmp patch until upstream fixes.
       - "chmod +x -R /usr/share/gnome-shell/extensions/gtk4-ding@smedius.gitlab.com/**"
@@ -85,14 +84,10 @@ modules:
         cat >> ~/.bashrc <<'EOF'
         PS1='\033[0;31m\]┌──\[\033[1;34m\]\u!\h\[\033[0;31m\]^\l\[\033[1;34m\] \w\n\[\033[0;31m\]#\[\033[0;03m\] '
         EOF   
-    
+      - plymouth-set-default-theme carbonwarp    
   - type: kargs
     kargs:
       - mitigations=auto
-
-  - type: script
-    snippets:
-      - plymouth-set-default-theme carbonwarp
       
   - type: systemd
     system:
