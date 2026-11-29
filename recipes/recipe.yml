@@ -57,7 +57,15 @@ modules:
   
         - gnome-shell-extension-caffeine
   
-
+  - type: fonts
+    fonts:
+      nerd-fonts:
+        - JetBrainsMono
+      google-fonts:
+        - Roboto
+        - Open Sans
+        - Inter  
+    
   - type: dnf
     install:
       packages:
@@ -85,6 +93,7 @@ modules:
         PS1='\033[0;31m\]┌──\[\033[1;34m\]\u!\h\[\033[0;31m\]^\l\[\033[1;34m\] \w\n\[\033[0;31m\]#\[\033[0;03m\] '
         EOF   
       - plymouth-set-default-theme carbonwarp    
+  
   - type: kargs
     kargs:
       - mitigations=auto
@@ -94,6 +103,8 @@ modules:
       enabled:
         - selinux-lock.service
         - selinux-guard.service
+      disabled:
+        - flatpak-system-update.timer
         
   - type: initramfs
   - type: signing
