@@ -83,7 +83,7 @@ modules:
     # Nicer prompt with STDIN/OUT italic and command line starts with # so accidental copy past wont do anything.
       - |-
         cat >> ~/.bashrc <<'EOF'
-        PS1='\033[0;31m\]┌──\[\033[1;34m\]\u!\h\[\033[0;31m\]^\l\[\033[1;34m\] \w\n\[\033[0;31m\]#\033[0;03m\] '
+        PS1='\033[0;31m\]┌──\[\033[1;34m\]\u!\h\[\033[0;31m\]^\l\[\033[1;34m\] \w\n\[\033[0;31m\]#\[\033[0;03m\] '
         EOF   
     
   - type: kargs
